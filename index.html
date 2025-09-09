@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABITUS Procura - Sistema de Ocorrências</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header da aplicação -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <i class="fas fa-shield-alt"></i>
+                    ABITUS Procura
+                </h1>
+                <nav class="main-nav" id="mainNav" style="display: none;">
+                    <ul>
+                        <li><a href="#" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="#" data-page="ocorrencias"><i class="fas fa-file-alt"></i> Ocorrências</a></li>
+                        <li><a href="#" data-page="pessoas"><i class="fas fa-users"></i> Pessoas</a></li>
+                    </ul>
+                </nav>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <span class="user-name" id="userName"></span>
+                    <button class="btn-logout" id="btnLogout">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container principal da aplicação -->
+    <main class="app-main">
+        <div class="container">
+            <!-- Tela de Login -->
+            <div id="loginPage" class="page active">
+                <div class="login-container">
+                    <div class="login-card">
+                        <div class="login-header">
+                            <i class="fas fa-shield-alt"></i>
+                            <h2>Sistema ABITUS Procura</h2>
+                            <p>Polícia Judiciária Civil do Estado de Mato Grosso</p>
+                        </div>
+                        <form id="loginForm" class="login-form">
+                            <div class="form-group">
+                                <label for="username">Usuário:</label>
+                                <input type="text" id="username" name="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Senha:</label>
+                                <input type="password" id="password" name="password" required>
+                            </div>
+                            <button type="submit" class="btn-primary" id="btnLogin">
+                                <i class="fas fa-sign-in-alt"></i> Entrar
+                            </button>
+                        </form>
+                        <div id="loginError" class="error-message" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div id="dashboardPage" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Ocorrências</h3>
+                            <p>Gerenciar ocorrências e delegacia digital</p>
+                            <button class="btn-secondary" data-page="ocorrencias">Acessar</button>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Pessoas</h3>
+                            <p>Consultar informações de pessoas</p>
+                            <button class="btn-secondary" data-page="pessoas">Acessar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página de Ocorrências -->
+            <div id="ocorrenciasPage" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-file-alt"></i> Ocorrências</h2>
+                </div>
+                <div class="content-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="delegacia-digital">Delegacia Digital</button>
+                        <button class="tab-btn" data-tab="desaparecidos">Desaparecidos</button>
+                        <button class="tab-btn" data-tab="motivos">Motivos</button>
+                    </div>
+                    <div class="tab-content">
+                        <div id="delegacia-digital" class="tab-pane active">
+                            <h3>Delegacia Digital</h3>
+                            <p>Funcionalidades da delegacia digital serão implementadas aqui.</p>
+                        </div>
+                        <div id="desaparecidos" class="tab-pane">
+                            <h3>Informações de Desaparecidos</h3>
+                            <p>Gerenciamento de informações de pessoas desaparecidas.</p>
+                        </div>
+                        <div id="motivos" class="tab-pane">
+                            <h3>Motivos</h3>
+                            <p>Lista de motivos disponíveis no sistema.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página de Pessoas -->
+            <div id="pessoasPage" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-users"></i> Pessoas</h2>
+                </div>
+                <div class="content-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="busca-pessoas">Buscar</button>
+                        <button class="tab-btn" data-tab="filtros-pessoas">Filtros</button>
+                        <button class="tab-btn" data-tab="estatisticas-pessoas">Estatísticas</button>
+                    </div>
+                    <div class="tab-content">
+                        <div id="busca-pessoas" class="tab-pane active">
+                            <div class="busca-container">
+                                <!-- Busca por ID -->
+                                <div class="busca-section">
+                                    <h4>Busca por ID</h4>
+                                    <div class="form-row">
+                                        <input type="text" id="idPessoa" placeholder="Digite o ID da pessoa" class="form-input">
+                                        <button id="btnBuscarPorId" class="btn-primary">
+                                            <i class="fas fa-search"></i> Buscar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Busca Geral -->
+                                <div class="busca-section">
+                                    <h4>Busca Geral</h4>
+                                    <div class="form-row">
+                                        <input type="text" id="termoBusca" placeholder="Nome, CPF ou documento" class="form-input">
+                                        <select id="tipoBusca" class="form-select">
+                                            <option value="aberto">Busca Aberta</option>
+                                            <option value="dinamico">Busca Dinâmica</option>
+                                        </select>
+                                        <button id="btnBuscarGeral" class="btn-primary">
+                                            <i class="fas fa-search"></i> Buscar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Configurações de Página -->
+                                <div class="page-settings">
+                                    <label for="pageSize">Resultados por página:</label>
+                                    <select id="pageSize" class="form-select" onchange="window.pessoasManager.alterarTamanhoPagina(this.value)">
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                    </select>
+                                </div>
+
+                                <!-- Resultados da Busca -->
+                                <div id="resultadosBusca" class="resultados-container" style="display: none;">
+                                    <div class="resultados-header">
+                        <h4>Resultados da Busca</h4>
+                        <div class="resultados-actions">
+                            <button class="btn btn-outline" onclick="window.pessoasManager.mostrarModalExportacao()" title="Exportar resultados">
+                                <i class="fas fa-download"></i> Exportar
+                            </button>
+                        </div>
+                    </div>
+                                    <div id="listaResultados"></div>
+                                    <div id="paginacaoResultados"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="filtros-pessoas" class="tab-pane">
+                            <div class="filtros-container">
+                                <h4>Filtros Avançados</h4>
+                                <form id="filtrosForm" class="filtros-form">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="filtroNome">Nome:</label>
+                                            <input type="text" id="filtroNome" name="nome" class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="filtroCpf">CPF:</label>
+                                            <input type="text" id="filtroCpf" name="cpf" class="form-input" placeholder="000.000.000-00">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="filtroStatus">Status:</label>
+                                            <select id="filtroStatus" name="status" class="form-select">
+                                                <option value="">Todos</option>
+                                                <option value="Desaparecida">Desaparecida</option>
+                                                <option value="Encontrada">Encontrada</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="filtroIdade">Idade:</label>
+                                            <input type="number" id="filtroIdade" name="idade" class="form-input" min="0" max="120">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="filtroSexo">Sexo:</label>
+                                            <select id="filtroSexo" name="sexo" class="form-select">
+                                                <option value="">Todos</option>
+                                                <option value="M">Masculino</option>
+                                                <option value="F">Feminino</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="filtroCidade">Cidade:</label>
+                                            <input type="text" id="filtroCidade" name="cidade" class="form-input">
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn-primary">
+                                            <i class="fas fa-filter"></i> Aplicar Filtros
+                                        </button>
+                                        <button type="button" class="btn-secondary" onclick="window.pessoasManager.limparFiltros()">
+                                            <i class="fas fa-times"></i> Limpar
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <!-- Resultados dos Filtros -->
+                                <div id="resultadosFiltros" class="resultados-container" style="display: none;">
+                                    <div class="resultados-header">
+                        <h4>Resultados dos Filtros</h4>
+                        <div class="resultados-actions">
+                            <button class="btn btn-outline" onclick="window.pessoasManager.mostrarModalExportacao()" title="Exportar resultados">
+                                <i class="fas fa-download"></i> Exportar
+                            </button>
+                        </div>
+                    </div>
+                                    <div id="listaResultadosFiltros"></div>
+                                    <div id="paginacaoResultadosFiltros"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="estatisticas-pessoas" class="tab-pane">
+                            <div class="estatisticas-container">
+                                <h4>Estatísticas do Sistema</h4>
+                                <div id="estatisticasContainer">
+                                    <div class="loading-message">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <p>Carregando estatísticas...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/mock-data.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/ocorrencias.js"></script>
+    <script src="js/pessoas.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

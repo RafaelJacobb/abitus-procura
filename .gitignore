@@ -1,0 +1,57 @@
+# Dependências
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+package-lock.json
+
+# Arquivos de ambiente
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Arquivos de log
+logs
+*.log
+debug.log
+
+# Arquivos temporários
+.tmp/
+.temp/
+
+# Arquivos de build
+dist/
+build/
+out/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Arquivos de IDE e editores
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# Arquivos específicos do projeto
+.trae/
+do 0 ao emprego/
+
+# Arquivos de cache
+.cache/
+.npm/
+.eslintcache
+
+# Outros
+*.swp
+*.swo
+*~
+
+API_DOCUMENTATION.md
+README_projeto_antigo.md

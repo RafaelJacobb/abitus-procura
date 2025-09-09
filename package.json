@@ -1,0 +1,21 @@
+{
+  "name": "abitus-sistema",
+  "version": "1.0.0",
+  "description": "Sistema de Ocorrências ABITUS",
+  "main": "index.html",
+  "scripts": {
+    "dev": "http-server -p 3000 -c-1",
+    "start": "http-server -p 3000"
+  },
+  "keywords": [
+    "abitus",
+    "sistema",
+    "ocorrencias"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
